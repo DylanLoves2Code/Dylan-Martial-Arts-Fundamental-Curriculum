@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SYSTEMS JITSU — Year-Long Curriculum</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #080808;
+    --charcoal: #111111;
+    --iron: #1a1a1a;
+    --steel: #242424;
+    --ash: #3a3a3a;
+    --smoke: #888;
+    --bone: #c8c0b4;
+    --cream: #e8e0d0;
+    --red: #c0392b;
+    --red-hot: #e74c3c;
+    --gold: #c9a84c;
+    --gold-light: #e8c96a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--cream);
+    font-family: 'DM Mono', monospace;
+    font-size: 14px;
+    line-height: 1.7;
+    cursor: crosshair;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    position: relative;
+    overflow: hidden;
+    padding: 0 6vw;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 60% 50% at 80% 50%, rgba(192,57,43,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 10% 80%, rgba(201,168,76,0.06) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  /* diagonal red stripe */
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -10%;
+    right: -5%;
+    width: 3px;
+    height: 130%;
+    background: var(--red);
+    transform: rotate(12deg);
+    opacity: 0.6;
+  }
+
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--ash);
+    position: relative;
+    z-index: 10;
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--smoke);
+    text-decoration: none;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--cream); }
+
+  .hero-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6rem 0 4rem;
+    position: relative;
+    z-index: 10;
+  }
+
+  .hero-tag {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 2rem;
+    height: 1px;
+    background: var(--red);
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 14vw, 13rem);
+    line-height: 0.88;
+    letter-spacing: -0.01em;
+    color: var(--cream);
+    margin-bottom: 0.2em;
+  }
+
+  .hero-title .accent {
+    color: var(--red);
+    display: block;
+  }
+
+  .hero-sub {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    color: var(--bone);
+    margin: 1.5rem 0 3rem;
+    max-width: 520px;
+    line-height: 1.5;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 4rem;
+    margin-top: 2rem;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    line-height: 1;
+    color: var(--gold);
+  }
+
+  .stat-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--smoke);
+    margin-top: 0.3rem;
+  }
+
+  .hero-scroll {
+    padding: 2rem 0;
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--ash);
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .hero-scroll::after {
+    content: '';
+    width: 4rem;
+    height: 1px;
+    background: var(--ash);
+    animation: scrollline 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollline {
+    0%, 100% { width: 2rem; opacity: 0.3; }
+    50% { width: 6rem; opacity: 1; }
+  }
+
+  /* ── PHILOSOPHY SECTION ── */
+  .philosophy {
+    background: var(--charcoal);
+    padding: 8rem 6vw;
+    border-top: 1px solid var(--ash);
+    position: relative;
+  }
+
+  .philosophy::before {
+    content: 'PHILOSOPHY';
+    position: absolute;
+    top: 4rem;
+    right: 6vw;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 8rem;
+    color: var(--iron);
+    letter-spacing: 0.1em;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .section-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 3rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 3rem;
+    height: 1px;
+    background: var(--red);
+  }
+
+  .philosophy-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    max-width: 1100px;
+  }
+
+  .phil-quote {
+    grid-column: 1 / -1;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    line-height: 1.4;
+    color: var(--cream);
+    border-left: 3px solid var(--gold);
+    padding-left: 2rem;
+    margin-bottom: 4rem;
+    font-style: italic;
+  }
+
+  .phil-cards {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1px;
+    background: var(--ash);
+    border: 1px solid var(--ash);
+  }
+
+  .phil-card {
+    background: var(--charcoal);
+    padding: 2.5rem 2rem;
+    transition: background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .phil-card:hover { background: var(--iron); }
+
+  .phil-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 2px;
+    background: var(--red);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .phil-card:hover::before { transform: scaleX(1); }
+
+  .phil-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    color: var(--steel);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .phil-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+  }
+
+  .phil-body {
+    color: var(--smoke);
+    font-size: 0.78rem;
+    line-height: 1.8;
+  }
+
+  /* ── COACHES SECTION ── */
+  .coaches {
+    padding: 8rem 6vw;
+    background: var(--black);
+    border-top: 1px solid var(--ash);
+  }
+
+  .coaches-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2rem;
+    margin-top: 4rem;
+  }
+
+  .coach-card {
+    border: 1px solid var(--ash);
+    padding: 2.5rem 2rem;
+    position: relative;
+    transition: border-color 0.3s;
+    background: var(--charcoal);
+  }
+
+  .coach-card:hover { border-color: var(--gold); }
+
+  .coach-role {
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 0.8rem;
+  }
+
+  .coach-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 0.05em;
+    color: var(--cream);
+    margin-bottom: 1rem;
+    line-height: 1;
+  }
+
+  .coach-specialty {
+    font-size: 0.65rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--ash);
+  }
+
+  .coach-desc {
+    color: var(--smoke);
+    font-size: 0.75rem;
+    line-height: 1.9;
+  }
+
+  .coach-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 1.2rem;
+  }
+
+  .tag {
+    font-size: 0.55rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid var(--ash);
+    color: var(--smoke);
+  }
+
+  /* ── CURRICULUM ── */
+  .curriculum {
+    padding: 8rem 6vw;
+    background: var(--charcoal);
+    border-top: 1px solid var(--ash);
+  }
+
+  .curriculum-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 5rem;
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+
+  .curriculum-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    line-height: 0.9;
+    color: var(--cream);
+  }
+
+  .curriculum-title span { color: var(--red); }
+
+  .quarter-tabs {
+    display: flex;
+    gap: 0;
+    border: 1px solid var(--ash);
+  }
+
+  .q-tab {
+    padding: 0.8rem 1.5rem;
+    background: none;
+    border: none;
+    color: var(--smoke);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-right: 1px solid var(--ash);
+    transition: all 0.2s;
+  }
+
+  .q-tab:last-child { border-right: none; }
+  .q-tab:hover { background: var(--iron); color: var(--cream); }
+  .q-tab.active { background: var(--red); color: var(--cream); }
+
+  .quarter-panel { display: none; }
+  .quarter-panel.active { display: block; }
+
+  .quarter-intro {
+    background: var(--iron);
+    border-left: 3px solid var(--gold);
+    padding: 2rem 2.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .quarter-theme {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+  }
+
+  .quarter-desc {
+    color: var(--bone);
+    font-size: 0.78rem;
+    line-height: 1.9;
+    max-width: 800px;
+  }
+
+  /* Week Cards */
+  .weeks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1px;
+    background: var(--ash);
+    border: 1px solid var(--ash);
+  }
+
+  .week-card {
+    background: var(--charcoal);
+    padding: 0;
+    cursor: pointer;
+    transition: background 0.2s;
+    position: relative;
+  }
+
+  .week-card:hover { background: var(--iron); }
+
+  .week-header {
+    display: flex;
+    align-items: stretch;
+    border-bottom: 1px solid var(--ash);
+  }
+
+  .week-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    color: var(--steel);
+    padding: 1.2rem 1.2rem;
+    border-right: 1px solid var(--ash);
+    min-width: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+
+  .week-header-content {
+    padding: 1rem 1.2rem;
+    flex: 1;
+  }
+
+  .week-type-badge {
+    display: inline-block;
+    font-size: 0.5rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .badge-system { background: rgba(192,57,43,0.2); color: var(--red-hot); border: 1px solid rgba(192,57,43,0.3); }
+  .badge-judo { background: rgba(201,168,76,0.2); color: var(--gold-light); border: 1px solid rgba(201,168,76,0.3); }
+  .badge-review { background: rgba(136,136,136,0.2); color: var(--smoke); border: 1px solid rgba(136,136,136,0.3); }
+
+  .week-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.05rem;
+    letter-spacing: 0.05em;
+    color: var(--cream);
+    line-height: 1.2;
+  }
+
+  .week-body {
+    padding: 1.2rem;
+    display: none;
+  }
+
+  .week-card.open .week-body { display: block; }
+
+  .week-card.open .week-num { color: var(--red); }
+
+  .week-principle {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 0.78rem;
+    color: var(--bone);
+    border-left: 2px solid var(--gold);
+    padding-left: 0.8rem;
+    margin-bottom: 1rem;
+    line-height: 1.6;
+  }
+
+  .week-objective {
+    font-size: 0.65rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .days-list {
+    list-style: none;
+    margin-bottom: 1rem;
+  }
+
+  .days-list li {
+    display: flex;
+    gap: 0.8rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--steel);
+    font-size: 0.7rem;
+    color: var(--smoke);
+  }
+
+  .days-list li:last-child { border-bottom: none; }
+
+  .day-label {
+    color: var(--red);
+    font-weight: 500;
+    min-width: 2.5rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding-top: 0.05rem;
+  }
+
+  .drill-box {
+    background: var(--iron);
+    border: 1px solid var(--ash);
+    padding: 0.8rem 1rem;
+    margin-top: 0.8rem;
+  }
+
+  .drill-label {
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+  }
+
+  .drill-text {
+    font-size: 0.68rem;
+    color: var(--bone);
+    line-height: 1.7;
+  }
+
+  .week-connection {
+    font-size: 0.62rem;
+    color: var(--smoke);
+    margin-top: 0.8rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--steel);
+    font-style: italic;
+  }
+
+  .week-connection::before {
+    content: '→ ';
+    color: var(--red);
+  }
+
+  /* ── BELT EMPHASIS ── */
+  .belt-bar {
+    display: flex;
+    gap: 0.3rem;
+    margin-top: 0.6rem;
+  }
+
+  .belt-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    border: 1px solid var(--ash);
+  }
+
+  .belt-white { background: #e0d8cc; }
+  .belt-blue { background: #2980b9; }
+  .belt-purple { background: #8e44ad; }
+  .belt-brown { background: #7d5a3c; }
+  .belt-black { background: #1a1a1a; border-color: #555; }
+
+  /* ── CTA SECTION ── */
+  .cta {
+    padding: 8rem 6vw;
+    background: var(--black);
+    border-top: 1px solid var(--ash);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .cta-text h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 6vw, 5rem);
+    line-height: 0.9;
+    margin-bottom: 1.5rem;
+    color: var(--cream);
+  }
+
+  .cta-text h2 span { color: var(--red); }
+
+  .cta-text p {
+    color: var(--smoke);
+    font-size: 0.8rem;
+    line-height: 1.9;
+    max-width: 480px;
+  }
+
+  .cta-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .form-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--smoke);
+  }
+
+  .form-input, .form-select {
+    background: var(--charcoal);
+    border: 1px solid var(--ash);
+    color: var(--cream);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    padding: 0.8rem 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+    appearance: none;
+  }
+
+  .form-input:focus, .form-select:focus { border-color: var(--gold); }
+
+  .form-select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    padding-right: 2.5rem;
+  }
+
+  .form-select option { background: var(--charcoal); }
+
+  .btn-primary {
+    background: var(--red);
+    color: var(--cream);
+    border: none;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.15em;
+    padding: 1rem 2.5rem;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  .btn-primary:hover { background: var(--red-hot); }
+  .btn-primary:active { transform: scale(0.98); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--charcoal);
+    border-top: 1px solid var(--ash);
+    padding: 3rem 6vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+  }
+
+  .footer-copy {
+    font-size: 0.65rem;
+    color: var(--ash);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-tag, .hero-title, .hero-sub, .hero-stats {
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards;
+  }
+
+  .hero-tag { animation-delay: 0.1s; }
+  .hero-title { animation-delay: 0.25s; }
+  .hero-sub { animation-delay: 0.4s; }
+  .hero-stats { animation-delay: 0.55s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .philosophy-grid, .cta { grid-template-columns: 1fr; gap: 3rem; }
+    .philosophy::before { display: none; }
+    .hero-stats { gap: 2rem; flex-wrap: wrap; }
+    .curriculum-header { flex-direction: column; align-items: flex-start; }
+    .quarter-tabs { flex-wrap: wrap; }
+    .weeks-grid { grid-template-columns: 1fr; }
+    nav { flex-direction: column; gap: 1rem; align-items: flex-start; }
+    .nav-links { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <nav>
+    <div class="nav-logo">SYSTEMS JITSU</div>
+    <ul class="nav-links">
+      <li><a href="#philosophy">Philosophy</a></li>
+      <li><a href="#coaches">Coaches</a></li>
+      <li><a href="#curriculum">Curriculum</a></li>
+      <li><a href="#join">Join</a></li>
+    </ul>
+  </nav>
+  <div class="hero-body">
+    <div class="hero-tag">Year-Long Structured Curriculum</div>
+    <h1 class="hero-title">
+      ENTER<br>
+      <span class="accent">THE</span>
+      SYSTEM
+    </h1>
+    <p class="hero-sub">A 52-week, systems-based jiu-jitsu curriculum rooted in Danaher methodology, Gordon Ryan pressure, Craig Jones leg locks, and Justin Flores judo.</p>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">52</span>
+        <span class="stat-label">Weeks</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">4</span>
+        <span class="stat-label">Quarters</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">6</span>
+        <span class="stat-label">Core Systems</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">0</span>
+        <span class="stat-label">Random Techniques</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">Scroll to explore</div>
+</section>
+
+<!-- ── PHILOSOPHY ── -->
+<section class="philosophy" id="philosophy">
+  <div class="section-label">Core Philosophy</div>
+  <div class="philosophy-grid">
+    <blockquote class="phil-quote">
+      "Not all submission holds in jiu-jitsu are created equal. The goal is depth rather than breadth — ensuring athletes develop reliable tools that function across body types, rule sets, and skill levels."
+      <br><small style="font-size:0.65rem; color:var(--smoke); font-style:normal; letter-spacing:0.1em;">— JOHN DANAHER</small>
+    </blockquote>
+    <div class="phil-cards">
+      <div class="phil-card">
+        <div class="phil-num">01</div>
+        <div class="phil-title">Systems, Not Moves</div>
+        <div class="phil-body">Every week drills one complete positional system — entry, control, primary attack, responses to defenses, and transitions. No technique-of-the-day randomness. Ever.</div>
+      </div>
+      <div class="phil-card">
+        <div class="phil-num">02</div>
+        <div class="phil-title">Survive First</div>
+        <div class="phil-body">Danaher teaches beginners from the ground up and experts backward. Confidence in survival is what enables offensive risk-taking. The curriculum starts with escapes.</div>
+      </div>
+      <div class="phil-card">
+        <div class="phil-num">03</div>
+        <div class="phil-title">Principle Before Technique</div>
+        <div class="phil-body">Before any technique is shown, the instructor explains the why — the mechanical principle, the positional goal, the dilemma being created for the opponent.</div>
+      </div>
+      <div class="phil-card">
+        <div class="phil-num">04</div>
+        <div class="phil-title">Six Core Submissions</div>
+        <div class="phil-body">Rear naked choke, heel hook, guillotine, arm bar, kimura, triangle. All curriculum roads lead back to these. Everything else is infrastructure for finishing with these six.</div>
+      </div>
+      <div class="phil-card">
+        <div class="phil-num">05</div>
+        <div class="phil-title">Stand-Up Is Not Optional</div>
+        <div class="phil-body">Justin Flores's judo system is woven throughout all four quarters — not bolted on. Kuzushi, grip fighting, body lock entries, and judo-to-ground transitions are part of the game.</div>
+      </div>
+      <div class="phil-card">
+        <div class="phil-num">06</div>
+        <div class="phil-title">Positional Sparring Drives Retention</div>
+        <div class="phil-body">Every week ends with specific positional rounds — not free rolling. Students are forced to work the system under resistance. The drilling directive is as important as the technique.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── COACHES ── -->
+<section class="coaches" id="coaches">
+  <div class="section-label">Curriculum Architects</div>
+  <h2 style="font-family:'Bebas Neue',sans-serif; font-size:clamp(2.5rem,6vw,5rem); color:var(--cream); line-height:0.9; margin-bottom:0.5rem;">THE<br><span style="color:var(--gold);">LINEAGE</span></h2>
+  <div class="coaches-grid">
+    <div class="coach-card">
+      <div class="coach-role">Primary Architect</div>
+      <div class="coach-name">JOHN DANAHER</div>
+      <div class="coach-specialty">Systems Architecture · Submission Logic</div>
+      <div class="coach-desc">6th-degree black belt under Renzo Gracie. Produced Gordon Ryan, Garry Tonon, and the Danaher Death Squad. Revolutionized BJJ instruction with the "Enter the System" series — placing systems, dilemmas, and decision trees at the center of grappling education. His "Go Further Faster" curriculum is the backbone of our white and blue belt development.</div>
+      <div class="coach-tags">
+        <span class="tag">Back Attacks</span>
+        <span class="tag">Leg Locks</span>
+        <span class="tag">Kimura</span>
+        <span class="tag">Triangle</span>
+        <span class="tag">Guard Passing</span>
+        <span class="tag">Pin Escapes</span>
+      </div>
+    </div>
+    <div class="coach-card">
+      <div class="coach-role">Guard Passing & Pressure</div>
+      <div class="coach-name">GORDON RYAN</div>
+      <div class="coach-specialty">Guard Passing · Positional Control · No-Gi GOAT</div>
+      <div class="coach-desc">Widely regarded as the greatest no-gi grappler of all time. Multiple ADCC champion in weight and absolute. His trilemma passing system — forcing opponents into three simultaneously bad choices — drives our entire guard passing curriculum. His "stickiness" concept for guard retention and specific training methodology shape how we roll.</div>
+      <div class="coach-tags">
+        <span class="tag">Trilemma Passing</span>
+        <span class="tag">Body Lock</span>
+        <span class="tag">Inside Camping</span>
+        <span class="tag">Guard Retention</span>
+        <span class="tag">Front Headlock</span>
+      </div>
+    </div>
+    <div class="coach-card">
+      <div class="coach-role">Leg Locks & Half Guard</div>
+      <div class="coach-name">CRAIG JONES</div>
+      <div class="coach-specialty">Leg Lock Finishing · Z-Guard · Wrestling Integration</div>
+      <div class="coach-desc">ADCC medalist and B-Team co-founder. Known for his knee shield/Z-guard as a complete offensive platform, devastating leg lock finishing mechanics, and his no-nonsense teaching style. Craig's "Power Ride" pinning system and front headlock methodology add a wrestling-informed dimension to our top game weeks.</div>
+      <div class="coach-tags">
+        <span class="tag">Heel Hook Finishes</span>
+        <span class="tag">Z-Guard</span>
+        <span class="tag">Power Ride</span>
+        <span class="tag">Guillotine</span>
+        <span class="tag">D'arce</span>
+      </div>
+    </div>
+    <div class="coach-card">
+      <div class="coach-role">Stand-Up Integration</div>
+      <div class="coach-name">JUSTIN FLORES</div>
+      <div class="coach-specialty">Judo · Wrestling · Kuzushi Systems</div>
+      <div class="coach-desc">2004 Olympic Judo alternate, 3x US Judo World Team coach, BJJ black belt, D1 wrestler. Coach of Ronda Rousey, Keenan Cornelius, and numerous UFC fighters. His unique background across all three grappling disciplines allows him to teach judo not as an isolated skill, but as a seamless entry system into everything that happens on the ground.</div>
+      <div class="coach-tags">
+        <span class="tag">Osoto Gari</span>
+        <span class="tag">Seoi Nage</span>
+        <span class="tag">Whizzer System</span>
+        <span class="tag">Body Lock</span>
+        <span class="tag">Yoko-Sankaku</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CURRICULUM ── -->
+<section class="curriculum" id="curriculum">
+  <div class="curriculum-header">
+    <div>
+      <div class="section-label">52-Week Program</div>
+      <h2 class="curriculum-title">THE<br><span>CURRICULUM</span></h2>
+    </div>
+    <div>
+      <div class="quarter-tabs">
+        <button class="q-tab active" onclick="showQuarter(0)">Q1</button>
+        <button class="q-tab" onclick="showQuarter(1)">Q2</button>
+        <button class="q-tab" onclick="showQuarter(2)">Q3</button>
+        <button class="q-tab" onclick="showQuarter(3)">Q4</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUARTER 1 -->
+  <div class="quarter-panel active" id="q0">
+    <div class="quarter-intro">
+      <div class="quarter-theme">Q1 — Survival, Escapes & Foundational Control</div>
+      <div class="quarter-desc">Weeks 1–13 · Belt Emphasis: White → Blue<br><br>You cannot attack until you can survive. Danaher teaches beginners from the ground up and experts backward. This quarter establishes the pin escape system, guard retention fundamentals, foundational posture, and the closed guard as a first offensive platform. Judo integration begins with grip fighting, kuzushi, and the kouchi gari / osoto gari entry system. By Week 13, every student can survive pressure, escape bad positions with a system, and has their first offensive guard.</div>
+    </div>
+    <div class="weeks-grid" id="weeks-q1"></div>
+  </div>
+
+  <!-- QUARTER 2 -->
+  <div class="quarter-panel" id="q1">
+    <div class="quarter-intro">
+      <div class="quarter-theme">Q2 — Positional Dominance: Top & Bottom Games</div>
+      <div class="quarter-desc">Weeks 14–26 · Belt Emphasis: Blue → Purple<br><br>Control the position before you attack the submission. This quarter builds Gordon Ryan's guard passing trilemma — presenting three simultaneous threats so every defensive choice opens another avenue. Half guard becomes a complete two-way system using Craig Jones's knee shield and Z-guard. Back control is introduced with Danaher's seatbelt/harness control, body triangle, and RNC finish chain. Judo integration: seoi nage and harai goshi as live entries into back takes and guard work.</div>
+    </div>
+    <div class="weeks-grid" id="weeks-q2"></div>
+  </div>
+
+  <!-- QUARTER 3 -->
+  <div class="quarter-panel" id="q2">
+    <div class="quarter-intro">
+      <div class="quarter-theme">Q3 — Submission Systems</div>
+      <div class="quarter-desc">Weeks 27–39 · Belt Emphasis: Blue/Purple → Brown<br><br>Attacks work because of position — but finishing requires its own system. This quarter builds complete submission architectures: leg entanglements with Craig Jones finishing details, the kimura from everywhere, triangle and arm bar systems from guard, and Craig Jones's front headlock series. Judo integration focuses on arm bars from throwing position and Flores's yoko-sankaku-jime (side triangle) — bridging the stand-up into the ground submission chain.</div>
+    </div>
+    <div class="weeks-grid" id="weeks-q3"></div>
+  </div>
+
+  <!-- QUARTER 4 -->
+  <div class="quarter-panel" id="q3">
+    <div class="quarter-intro">
+      <div class="quarter-theme">Q4 — System Integration & Competition Preparation</div>
+      <div class="quarter-desc">Weeks 40–52 · Belt Emphasis: All Levels<br><br>Connect your systems into a complete game. No new techniques — only linking existing systems into chains and exposing gaps. Gordon Ryan's specific training methodology drives this quarter: pick one system per roll, execute it, study what breaks it. Open guard (DLR, butterfly, single leg X) is introduced as an entry into leg lock and back take systems. Advanced judo: the body lock → turtle → back take chain from Craig Jones and Justin Flores. Final weeks are competition simulation and gap analysis.</div>
+    </div>
+    <div class="weeks-grid" id="weeks-q4"></div>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="cta" id="join">
+  <div class="cta-text">
+    <h2>JOIN THE<br><span>SYSTEM</span></h2>
+    <p>This curriculum is for gyms, coaches, and serious students who are done with random technique-of-the-day instruction. Request access to the full coaching manual, printable weekly lesson plans, and positional drilling directives.</p>
+  </div>
+  <div class="cta-form">
+    <div class="form-group">
+      <label class="form-label">Full Name</label>
+      <input type="text" class="form-input" placeholder="Your name">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Email</label>
+      <input type="email" class="form-input" placeholder="your@email.com">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Role</label>
+      <select class="form-select">
+        <option>Head Instructor / Gym Owner</option>
+        <option>Assistant Coach</option>
+        <option>Competitor / Advanced Student</option>
+        <option>Hobbyist / Recreational</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Current Belt</label>
+      <select class="form-select">
+        <option>White</option>
+        <option>Blue</option>
+        <option>Purple</option>
+        <option>Brown</option>
+        <option>Black</option>
+      </select>
+    </div>
+    <button class="btn-primary">Request Full Curriculum →</button>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-logo">SYSTEMS JITSU</div>
+  <div class="footer-copy">Danaher · Ryan · Jones · Flores — Built on systems. Forged under resistance.</div>
+</footer>
+
+<script>
+// ── CURRICULUM DATA ──
+const quarters = [
+  // Q1
+  [
+    { week:1, type:'system', title:'Positional Survival: The Pin Escape System', belt:'White–Blue',
+      principle:'Your first job on the mat is not to submit — it is to survive. Confidence in survival is the foundation of every offensive system that follows.',
+      objective:'Students can identify the four major pins and execute the elbow-knee escape from mount and side control.',
+      days:[
+        {day:'MON', text:'Four major pins overview (mount, side control, back, north-south). What makes a pin — weight distribution and connection points.'},
+        {day:'TUE', text:'Elbow-knee escape from mount. Frame first, then create space, then recover guard. Drill 5-min rounds starting pinned.'},
+        {day:'WED', text:'Side control escapes — underhook recovery and ghost escape. Emphasis on not giving up position while framing.'},
+        {day:'THU', text:'North-south escapes and the kimura counter-threat from bottom. Introduce the concept of using submission threats to create escape opportunities.'},
+        {day:'FRI', text:'Positional sparring: passer starts in side control, bottom player works escapes for 5 mins then switch. No submissions yet.'}
+      ],
+      drill:'Partner starts in mount/side control. Bottom player\'s only job is to escape to guard. Passer maintains. No submissions. 5-min rounds x 4.',
+      next:'Week 2 introduces back escape — the hardest pin — before moving to guard work.'
+    },
+    { week:2, type:'system', title:'Back Survival: Escaping the Worst Position', belt:'White–Blue',
+      principle:'The back is the most dangerous pin in grappling. Before you learn to take backs, you must learn to survive them. Fear of the back position creates timid offense.',
+      objective:'Students can execute the hip escape sequence from back control and prevent the choke long enough to turn.',
+      days:[
+        {day:'MON', text:'Anatomy of back control — seatbelt grip, hooks, body triangle. Why it is so dominant. Positional understanding before escaping.'},
+        {day:'TUE', text:'Choke defense fundamentals: two-on-one grip, chin tuck, elbow position. Drill static choke defense for 10 min.'},
+        {day:'WED', text:'Hip escape sequence: foot position, thumb-down grip strip, turn-in to guard recovery. Slow, controlled drilling.'},
+        {day:'THU', text:'Body triangle escape — the stack and roll. Addressing the top player\'s common reactions.'},
+        {day:'FRI', text:'Positional sparring from back control. Bottom player works escape. Top player maintains. No choke finish allowed today — just position.'}
+      ],
+      drill:'Start with seatbelt applied, one hook in. Bottom works escape. Top maintains — no choke finish. Switch every 3 min. This forces bottom player to move without panic.',
+      next:'Week 3: Guard retention — protecting the guard before it is passed.'
+    },
+    { week:3, type:'system', title:'Guard Retention Fundamentals', belt:'White–Blue',
+      principle:'Guard is not a passive position — it is a system. Every pass attempt belongs to one of seven categories. If you understand the category, you know the response.',
+      objective:'Students can identify the guard pass being used and apply the correct retention response for 3 of the 7 pass families.',
+      days:[
+        {day:'MON', text:'Danaher\'s 7 guard pass families overview: torreando, knee slice, over-under, stack, leg drag, smash, and knee cut. Pattern recognition drill.'},
+        {day:'TUE', text:'Knee-cut retention: hip follow, frame on shoulder, active feet. Drill knee-cut-only passer vs guard player.'},
+        {day:'WED', text:'Torreando and long step retention: hip bridge, leg replacement, elbow-knee shell. Gordon Ryan stickiness concept introduced.'},
+        {day:'THU', text:'Over-under retention and guard recovery from turtle. How to not give your back when the guard is passed.'},
+        {day:'FRI', text:'Open guard positional round: passer uses only knee-cut, guard player retains. No sweeps or submissions yet.'}
+      ],
+      drill:'Guard player starts seated, passer stands. Passer must pass before 5 min. Guard player retains and recovers — no sweep or submission pressure yet. Isolating the retention skill.',
+      next:'Week 4: Closed guard as the first offensive platform.'
+    },
+    { week:4, type:'system', title:'Closed Guard: First Offensive System', belt:'White–Blue',
+      principle:'The closed guard is not a stalemate — it is a submission threat machine. Control posture, break the base, and every attack becomes available.',
+      objective:'Students can break posture from closed guard, apply a basic arm bar, and set up the triangle from the failed arm bar.',
+      days:[
+        {day:'MON', text:'Closed guard fundamentals: hip angle, leg control, posture breaking. Why closed guard fails — incorrect hip position. Posture breaking drill.'},
+        {day:'TUE', text:'Arm bar from closed guard — the classic entry. Hip out, leg over, pull toward feet. Danaher detail: control the wrist before swinging.'},
+        {day:'WED', text:'Triangle from failed arm bar. When the passer pulls the arm back, the triangle opens. Linking the two as a system.'},
+        {day:'THU', text:'Kimura from closed guard and the hip bump sweep — introducing the sweep/submission dilemma. Make the passer choose.'},
+        {day:'FRI', text:'Closed guard positional round: guard player attacks, passer tries to open and pass. Guard player must attempt at least one submission.'}
+      ],
+      drill:'Guard player closed, passer kneeling. Guard player must attempt arm bar or triangle within 3 min. Passer defends and tries to open. No guard opening by passer until guard player attacks.',
+      next:'Week 5: First Judo integration — grip fighting and the osoto gari entry.'
+    },
+    { week:5, type:'judo', title:'Judo Integration I: Grip Fighting & Kuzushi', belt:'All Levels',
+      principle:'Every throw begins with kuzushi — breaking your opponent\'s balance. A throw attempted without kuzushi is an athletic contest. A throw with kuzushi is a system.',
+      objective:'Students understand the four primary grip positions in judo and can execute a basic kuzushi-before-throw sequence.',
+      days:[
+        {day:'MON', text:'Justin Flores philosophy: judo is not a separate skill — it is the entry system for everything on the ground. Overview of the JFLO framework.'},
+        {day:'TUE', text:'Four grips: collar-sleeve (traditional), lapel-underhook, Russian tie, and arm drag. Grip fighting as a positional system.'},
+        {day:'WED', text:'Kuzushi mechanics: pulling uke off-balance in eight directions. Drill: parter must resist balance break; you must create it without the throw.'},
+        {day:'THU', text:'Osoto gari — the major outer reap. Entry, sweep point, kuzushi direction. Flores detail: foot should sweep like a pendulum, not a kick.'},
+        {day:'FRI', text:'Kouchi gari — the minor inner reap as a combination with osoto. Set up osoto, switch to kouchi when partner steps back. Live grip fighting 3-min rounds.'}
+      ],
+      drill:'Two-minute grip fighting rounds — no throws. Goal is to achieve the dominant grip. Then 2-min rounds where osoto is the only allowed throw. Isolate the entry system.',
+      next:'Week 6 returns to ground: mount attacks from the top game.'
+    },
+    { week:6, type:'system', title:'Mount Control & Attack System', belt:'White–Blue',
+      principle:'Mount is not just a pin — it is a platform. The player on top must prevent the escape while simultaneously threatening submissions. Force the bottom player to solve two problems at once.',
+      objective:'Students can maintain mount, threaten the arm bar and cross collar choke simultaneously, and adjust when the bottom player attempts the elbow-knee escape.',
+      days:[
+        {day:'MON', text:'Mount mechanics from the top: grapevines vs high mount vs S-mount. Why each is used and when. Transition between the three.'},
+        {day:'TUE', text:'Cross collar choke from mount (gi focus) / arm triangle setup (no-gi). Danaher principle: use the submission threat to prevent the escape.'},
+        {day:'WED', text:'Arm bar from mount — S-mount entry vs classic swing. Controlling the posture before committing to the finish.'},
+        {day:'THU', text:'Defending the elbow-knee escape from the top. When bottom player frames: post the hand, shift hip, take high mount. Stay mounted.'},
+        {day:'FRI', text:'Positional round: top player starts in mount, must submit within 5 min. Bottom player works escape system from Week 1.'}
+      ],
+      drill:'Start in mount, both players. Top works submissions, bottom works escape system. Switch every 3 min. No guard pulling from top — must stay engaged in mount battle.',
+      next:'Week 7: Side control attack system from the top.'
+    },
+    { week:7, type:'system', title:'Side Control: Top Game Attacks', belt:'White–Blue',
+      principle:'Side control is not a rest position. It is an active offensive system. The connection between your chest and their chest is the engine — break it and you lose control.',
+      objective:'Students can maintain side control, transition to north-south and back, threaten the kimura and arm bar from side control.',
+      days:[
+        {day:'MON', text:'Side control mechanics: hip alignment, chest pressure, blocking the hip. Reverse kesa gatame vs standard side control. When to use each.'},
+        {day:'TUE', text:'Kimura from side control — the primary attack. Craig Jones detail: control the wrist with two hands before rotating. Walk the hips.'},
+        {day:'WED', text:'Arm bar from side control — the hitchhiker counter and how to avoid it. Step over the head vs sit-through entry.'},
+        {day:'THU', text:'North-south transition and north-south choke setup (no-gi) or katagatame (gi). Linking side control → north-south → back take.'},
+        {day:'FRI', text:'Positional sparring: top player starts in side control, bottom works escapes. Top maintains and threatens. 5-min rounds.'}
+      ],
+      drill:'Top starts in side control. Top player must attempt one kimura or arm bar within 3 min. If bottom escapes, restart. Bottom works underhook recovery. Isolates both sides of the system.',
+      next:'Week 8: Back take entries — turning side control dominance into back control.'
+    },
+    { week:8, type:'system', title:'Back Take Entries: From Side Control & Turtle', belt:'Blue',
+      principle:'The back is the most dominant position in grappling because it is the only position where your opponent cannot see you. Every top position system should have a back take chain.',
+      objective:'Students can execute at least two back take entries from side control and one from turtle position.',
+      days:[
+        {day:'MON', text:'Back take from side control — the clock choke set-up that becomes a back take. When the bottom player rolls to turtle.'},
+        {day:'TUE', text:'Turtle attack system: the seatbelt from turtle, the roll-under to body lock, the arm-drag entry. Flores crossover: mat return from turtle.'},
+        {day:'WED', text:'Danaher\'s back control system: seatbelt vs harness, hook placement, body triangle entry. Secure the position before attacking.'},
+        {day:'THU', text:'Rear naked choke finishing system — neck alignment, forearm across throat, palm-to-palm vs blade of forearm. Why most RNCs fail.'},
+        {day:'FRI', text:'Positional sparring: top starts in side control or turtle position. Goal is back take. Once on back — RNC only. Switch when submitted or 5 min.'}
+      ],
+      drill:'Start in turtle (bottom) vs seated behind (top). Top player must take the back and finish RNC within 5 min. Bottom player defends the back take before defending the choke.',
+      next:'Week 9: Half guard from the bottom — Craig Jones knee shield introduction.'
+    },
+    { week:9, type:'system', title:'Half Guard Bottom: The Knee Shield System', belt:'Blue',
+      principle:'Half guard is not a failed guard — it is an offensive platform. Craig Jones built a complete game from the knee shield. Your knee is a wedge. Use it as one.',
+      objective:'Students can establish the knee shield, threaten the sweep and the back take simultaneously from half guard bottom.',
+      days:[
+        {day:'MON', text:'Craig Jones Z-guard / knee shield mechanics: foot placement, hip angle, frames. Why the knee must point outward to be effective.'},
+        {day:'TUE', text:'The back take from knee shield — when the passer tries to flatten you, use the momentum to take the back. Drill the entry 20x each side.'},
+        {day:'WED', text:'The sweep from knee shield — the roll-through when passer posts the far leg. Linking the back take threat to the sweep threat.'},
+        {day:'THU', text:'Guard recovery from knee shield — when neither the back take nor sweep is available, return to full guard. The safety valve.'},
+        {day:'FRI', text:'Positional round: start in half guard (bottom). Guard player attacks with knee shield system. Passer uses pressure and tries to pass.'}
+      ],
+      drill:'Half guard bottom vs passer standing. Bottom player must get back take or sweep within 5 min using only knee shield entries. Passer can use any pass. Forces knee shield usage under real pressure.',
+      next:'Week 10: Half guard top — passing the knee shield.'
+    },
+    { week:10, type:'system', title:'Half Guard Top: Passing the Knee Shield', belt:'Blue',
+      principle:'The half guard passer\'s job is to deny the frames. Flatten the bottom player, control the underhook, and the knee shield becomes useless. Deny the tool before it can be used.',
+      objective:'Students can establish the underhook war from half guard top and complete the knee cut or smash pass against the knee shield.',
+      days:[
+        {day:'MON', text:'Half guard top mechanics: hip alignment, weight distribution, underhook vs overhook battle. Why the underhook is everything.'},
+        {day:'TUE', text:'Flattening the knee shield player — hip pressure and the inside leg kick-through. Craig Jones power ride entry from half guard top.'},
+        {day:'WED', text:'The knee cut pass from half guard and the back step when knee shield recovers. Two-option system forces bottom player to choose.'},
+        {day:'THU', text:'The smash pass — flattening, crossfacing, dragging the leg through. When to use smash vs knee cut.'},
+        {day:'FRI', text:'Positional round: start in half guard. Top works passing. Bottom defends with knee shield from Week 9. Full two-way system.'}
+      ],
+      drill:'Full half guard battle — no reset. Bottom uses knee shield system from Week 9, top uses smash/knee cut from this week. This is the first two-week system applied in live opposition.',
+      next:'Week 11: Open guard fundamentals and guard retention against standing passers.'
+    },
+    { week:11, type:'system', title:'Open Guard Fundamentals: Framing Against Standing Passers', belt:'Blue',
+      principle:'Open guard is the most dynamic position in jiu-jitsu. Your frames are your weapons — feet on hips, knees in, elbows inside. Without frames, the guard is decoration.',
+      objective:'Students can maintain open guard against a standing passer for 3 minutes using foot-on-hip and lasso frames.',
+      days:[
+        {day:'MON', text:'Open guard overview: butterfly, seated, legs-up shell. Frame hierarchy — what frame to use based on the passer\'s posture.'},
+        {day:'TUE', text:'Foot on hip guard: pushing the hips away, creating angle, recovering when the foot is removed. The foundational open guard skill.'},
+        {day:'WED', text:'Seated guard and arm drag entries. Gordon Ryan stickiness drill: maintain grip contact with the passer at all times.'},
+        {day:'THU', text:'Butterfly guard and the elevator sweep. Inside hook + top hook lift. When the sweep fails, go to back take entry.'},
+        {day:'FRI', text:'Guard retention round: passer stands, guard player uses any open guard. Passer tries to pass. No submissions yet — only retention and recovery.'}
+      ],
+      drill:'Passer stands inside guard player\'s legs. Guard player retains for 5 min using open guard only (no closed guard). Passer must attempt at least one pass per minute. Develop active, framing guard habits.',
+      next:'Week 12: Gordon Ryan\'s guard passing trilemma — introduction.'
+    },
+    { week:12, type:'system', title:'Guard Passing I: The Trilemma Framework', belt:'Blue',
+      principle:'Gordon Ryan\'s trilemma: when you present three simultaneous threats from one position, every defensive choice your opponent makes opens another avenue. This is not technique — it is logic.',
+      objective:'Students understand the trilemma concept and can demonstrate the three opening threats from the torreando position.',
+      days:[
+        {day:'MON', text:'Trilemma concept explained: stand in guard, create three threats simultaneously — leg drag left, leg drag right, and stack. Map the decision tree.'},
+        {day:'TUE', text:'The torreando (windshield wiper) as the trilemma hub. Grips, stance width, side-to-side motion. Gordon Ryan body language: be unavoidable.'},
+        {day:'WED', text:'Leg drag pass from torreando. Control the leg stack, shift to the side, pin the hips. Crossfacing detail.'},
+        {day:'THU', text:'Stack pass as the third threat. When the guard player frames against the leg drag, drop weight into the stack. Kill the frame.'},
+        {day:'FRI', text:'Passing round: passer uses trilemma from standing. Guard player uses Week 11 retention skills. This is the first full opposition drill between Q1 systems.'}
+      ],
+      drill:'Passer uses torreando only. Guard player retains. First passer to pass 3 times in 10 min wins. Forces the passer to use the full trilemma, not just one path.',
+      next:'Week 13: Quarter 1 Review and Integration Week.'
+    },
+    { week:13, type:'review', title:'Q1 Review & Integration Week', belt:'All Levels',
+      principle:'Review is not passive — it is the most important training week of the quarter. This week, you will discover every gap in your system. Gaps are information.',
+      objective:'Students can demonstrate the complete Q1 system chain: survive → escape → retain guard → attack from closed guard → take the back.',
+      days:[
+        {day:'MON', text:'Escape review: instructor identifies 3–5 students with visible escape problems from Q1 rolling. Targeted drilling on elbow-knee and back escape.'},
+        {day:'TUE', text:'Guard retention review: standing pass vs open guard. Identify whether students are using the stickiness concept or just reacting.'},
+        {day:'WED', text:'Closed guard attack review: are students breaking posture before attacking? Positional round — closed guard only. Must attempt 2 attacks.'},
+        {day:'THU', text:'Half guard + back take chain review. Roll from half guard bottom, take the back, finish RNC. The full chain from Week 9.'},
+        {day:'FRI', text:'Integration round: full rolling, but students must call out the system they are using before each roll. Builds conscious competence.'}
+      ],
+      drill:'Full rolling, but after each round, student writes in their training journal: what system did I use, when did it break down, why. Journal review with coach becomes the Q2 planning tool.',
+      next:'Quarter 2 begins Week 14 with Gordon Ryan\'s guard passing system in full.'
+    }
+  ],
+  // Q2
+  [
+    { week:14, type:'system', title:'Guard Passing II: Body Lock System', belt:'Blue',
+      principle:'The body lock neutralizes the guard player\'s frames. When you control the hips and the legs simultaneously, the guard ceases to function as a defensive weapon.',
+      objective:'Students can enter the front body lock from standing and complete the front body lock pass against an active guard.',
+      days:[
+        {day:'MON', text:'Front body lock mechanics: grip position, hip-to-hip contact, squat vs stand. Gordon Ryan detail: lock below the hip bones, not on the back.'},
+        {day:'TUE', text:'Front body lock pass — the knee slide-through and tilt. When bottom player rolls, follow with the body lock. Do not release.'},
+        {day:'WED', text:'Side body lock and the "golden trilemma" application — front lock, side lock, and leg drag as the three simultaneous threats.'},
+        {day:'THU', text:'Defending the body lock from the bottom — recompose guard vs take the back vs sit-up defense. Counter-system awareness.'},
+        {day:'FRI', text:'Passing round: passer uses body lock system. Guard player uses any retention method from Q1. Full opposition.'}
+      ],
+      drill:'Guard player is on their back, passer dives for body lock. If passer secures the lock — must pass within 2 min. If guard player prevents the lock — must sweep within 2 min. Contest the entry.',
+      next:'Week 15: Inside camping — Gordon Ryan\'s pressure-based control system.'
+    },
+    { week:15, type:'system', title:'Inside Camping: Pressure Control', belt:'Blue',
+      principle:'Inside camping means controlling the inside position — your hips are inside their guard, your weight controls their hips. From here, every defensive movement they make is countered by your weight.',
+      objective:'Students can establish the inside camp from standing and maintain it against an active guard player.',
+      days:[
+        {day:'MON', text:'Inside camp mechanics: knee slide setup, hip position below their hips, posture breakdown. Gordon Ryan — "make them carry your weight."'},
+        {day:'TUE', text:'Transitioning from inside camp to knee cut vs inside camp to back step. The two finishing paths from inside camp.'},
+        {day:'WED', text:'Guard player\'s counters to inside camp: knee shield, butterfly hook, roll-under. Top player adjusts based on the reaction.'},
+        {day:'THU', text:'Inside camp + the submission threat. When the guard player stalls — threaten the darce or guillotine from inside camp to prevent stalling.'},
+        {day:'FRI', text:'Positional round: passer uses inside camp exclusively. Guard player resists with any guard. Forces commitment to the system.'}
+      ],
+      drill:'Passer must establish inside camp and hold for 30 seconds before attempting the pass. If they lose the camp — reset. Builds the habit of position before pass.',
+      next:'Week 16: Back control system — full development of the Danaher back attack chain.'
+    },
+    { week:16, type:'system', title:'Back Control: Seatbelt, Harness & Finish Chain', belt:'Blue',
+      principle:'The back is the only position in grappling where your opponent cannot see you. Control the upper body, then control the lower body. Do these in sequence — not simultaneously.',
+      objective:'Students can maintain back control against a resisting bottom player and finish the rear naked choke within 5 minutes.',
+      days:[
+        {day:'MON', text:'Seatbelt vs harness control comparison. When to use each, how to transition between them. Body triangle mechanics and when it replaces hooks.'},
+        {day:'TUE', text:'Hook fighting from back control — when bottom player tries to remove the hooks. Inside position, outside position, the switch.'},
+        {day:'WED', text:'RNC finishing system — neck alignment, wrist behind the head, forearm-to-throat angle. Danaher detail: finish with the forearm blade, not the elbow.'},
+        {day:'THU', text:'Bow-and-arrow choke from back (gi). The arm pull, hip extension, and why it is tighter than the RNC for many athletes.'},
+        {day:'FRI', text:'Back control positional sparring: top starts on back, must finish choke within 5 min. Bottom works back escape from Week 2.'}
+      ],
+      drill:'Full back control battle — 5-min rounds. Top works choke finishes, bottom works escape system from Week 2. This is the first full revisit of a Week 2 system under submission pressure.',
+      next:'Week 17: Judo integration II — seoi nage and harai goshi as back take entries.'
+    },
+    { week:17, type:'judo', title:'Judo Integration II: Seoi Nage & Harai Goshi', belt:'All Levels',
+      principle:'Justin Flores: the throw is not the end of the sequence — it is the beginning. Where your partner lands after seoi nage determines which ground system you enter.',
+      objective:'Students can execute seoi nage with correct kuzushi and follow up with a specific ground entry (back take or side control).',
+      days:[
+        {day:'MON', text:'Seoi nage mechanics: entry angle, sleeve-lapel grip, bending motion, hip insertion. Flores detail: keep the elbows close, not wide.'},
+        {day:'TUE', text:'Harai goshi — the sweeping hip. Kuzushi first (pull forward), pivot, sweep with the thigh, not the foot. Entry grips.'},
+        {day:'WED', text:'Following the throw — when partner lands on their back vs side. Back take entry when they land face-down. Side control when they land on the back.'},
+        {day:'THU', text:'Grip fighting for seoi nage set-up — the sleeve-under grab vs the Russian tie entry. Creating the entry without telegraphing.'},
+        {day:'FRI', text:'Judo rounds: full throwing with ground follow-through. After every throw, continue on the ground. The throw and ground are one system.'}
+      ],
+      drill:'Live judo rounds (3 min) — after every throw, both players continue on the ground for 2 min. The throw is only worth points if the ground system follows. Builds continuity of the standing-to-ground chain.',
+      next:'Week 18: Guard retention under submission threat — defending the passer who attacks while passing.'
+    },
+    { week:18, type:'system', title:'Guard Retention Under Submission Threat', belt:'Blue',
+      principle:'Advanced passers threaten guillotines and darces while passing. If you only think about retaining your guard, you will be choked. The guard player must manage both problems at once.',
+      objective:'Students can retain guard while simultaneously defending the front headlock and guillotine threats from a passing opponent.',
+      days:[
+        {day:'MON', text:'The passer\'s submission-while-passing arsenal: guillotine from standing, darce from the pass, anaconda from sprawl. Recognition first.'},
+        {day:'TUE', text:'Guillotine defense from guard: the posture break, the side step, the tuck and pull. Craig Jones detail — keep your chin down before the grip is set.'},
+        {day:'WED', text:'Darce defense: the roll-through, the step-over escape, the submission counter-threat. Positional awareness when the arm is trapped.'},
+        {day:'THU', text:'Managing both problems: retain guard while defending the neck. Which problem to solve first (answer: neck always first), then recompose.'},
+        {day:'FRI', text:'Live passing with submission pressure. Passer can use any pass AND any front headlock submission. Guard player must survive and retain.'}
+      ],
+      drill:'Passer uses torreando or body lock AND is allowed to grab the neck en route. Guard player must retain guard AND protect the neck. Most realistic passing round in the program so far.',
+      next:'Week 19: Kimura system — the submission from everywhere.'
+    },
+    { week:19, type:'system', title:'Kimura System: The Submission From Everywhere', belt:'Blue–Purple',
+      principle:'The kimura is not one move — it is a handle. Once you have the kimura grip, it works from side control, from top half guard, from guard, and from back control. Learn the grip, then learn the positions.',
+      objective:'Students can apply the kimura grip from guard and side control and finish at least two kimura variations.',
+      days:[
+        {day:'MON', text:'Kimura grip mechanics: the figure-four, the proper wrist position, the rotation path. Why most kimuras fail — the elbow must be above the shoulder first.'},
+        {day:'TUE', text:'Kimura from closed guard — the hip-out entry. Danaher detail: do not just pull — control the wrist AND rotate the shoulder. Two-joint attack.'},
+        {day:'WED', text:'Kimura from side control — the walkout kimura and the seated variation. When the arm is near the hip vs extended.'},
+        {day:'THU', text:'Kimura from top half guard — using the kimura to prevent the underhook and pass simultaneously. Craig Jones: the kimura is the underhook counter.'},
+        {day:'FRI', text:'Kimura system round: if you have the grip — you must attempt the finish. No holding the grip for position only. Forces commitment.'}
+      ],
+      drill:'Rolling round where first kimura grip = 1 point, kimura finish = 3 points. Tallied by the coach. Creates urgency to both achieve the grip and finish. Competitive but controlled.',
+      next:'Week 20: Triangle system from guard — entry and follow-up chains.'
+    },
+    { week:20, type:'system', title:'Triangle System: Entries & Follow-Up Chains', belt:'Blue–Purple',
+      principle:'The triangle choke is not about leg length — it is about body angle. Rotate your hips 90 degrees, and the triangle locks regardless of physical attributes. Angle is the technique.',
+      objective:'Students can apply the triangle from closed guard using the hip-out method and link it to the arm bar when the triangle is defended.',
+      days:[
+        {day:'MON', text:'Triangle mechanics: hip rotation, choking arm position, leg lock (locking the short leg behind the knee). Danaher: short legs can triangle with correct hip angle.'},
+        {day:'TUE', text:'Triangle entry from closed guard — arm pull to hip-out to swing. Common mistake: going to the triangle before the hip-out is complete.'},
+        {day:'WED', text:'Triangle from wrist control — Danaher\'s wrist-to-triangle system. Control the wrist across the centerline, triangle from the reaction.'},
+        {day:'THU', text:'Arm bar when the triangle is defended (opponent stacks or postures). The triangle-to-arm bar omoplata chain.'},
+        {day:'FRI', text:'Guard round: closed guard — must attack with triangle or the triangle chain. Passer defends actively.'}
+      ],
+      drill:'Guard player starts closed guard. They must attempt a triangle or chain within 2 min. Passer allowed to stack and defend. Guard player must follow to the arm bar or omoplata. No stalling with the triangle.',
+      next:'Week 21: Leg entanglement system introduction — ashi garami entries.'
+    },
+    { week:21, type:'system', title:'Leg Entanglement I: Ashi Garami Entries', belt:'Blue–Purple',
+      principle:'Leg locks are the great equalizer. The ashi garami is not a submission — it is a control position. Entering the control position is the first skill. The finish comes after.',
+      objective:'Students can enter the inside ashi garami and cross ashi garami from guard and identify the correct finishing path for each.',
+      days:[
+        {day:'MON', text:'Ashi garami overview: inside ashi, cross ashi, outside ashi (Saddle). Why each controls a different rotation of the knee. The positional taxonomy.'},
+        {day:'TUE', text:'Inside ashi garami entry from guard — the direct entry and the falling entry. Foot position: heel to the hip, toes pointed out.'},
+        {day:'WED', text:'Cross ashi garami entry — from the failed guard pass and from the knee cut counter. Craig Jones detail: lock the hip first, then the leg.'},
+        {day:'THU', text:'Defending leg entanglements — the heel peel, the step-over, the mat return. Understanding the defense builds better offense.'},
+        {day:'FRI', text:'Leg entanglement positional round: start in inside ashi. Bottom player works finish, top player works escape. No guard/pass battle — just the leg.'}
+      ],
+      drill:'Inside ashi garami starting position. Top player must escape within 3 min. Bottom player must enter a finish attempt (heel hook or straight ankle) within 3 min. Positional specifics only.',
+      next:'Week 22: Judo integration III — body lock takedown chain into turtle attacks.'
+    },
+    { week:22, type:'judo', title:'Judo Integration III: Body Lock & Turtle Attacks', belt:'All Levels',
+      principle:'Justin Flores: the body lock to mat is not just a takedown — it is the beginning of a back take system. Where the wrestler sees a breakdown, the judo player sees a back take.',
+      objective:'Students can execute the rear body lock takedown and immediately enter turtle attack or back take after the mat return.',
+      days:[
+        {day:'MON', text:'Rear body lock mechanics: grip height (above the hips), squat and lift, mat return direction. Craig Jones: take them backward-lateral, not straight back.'},
+        {day:'TUE', text:'Turtle attack from behind: seatbelt dive, the roll-under to back take, the bow-and-arrow from turtle. Sequence matters.'},
+        {day:'WED', text:'Greco-Roman mat work connection — the leg ride from the body lock, the hip heist. Justin Flores: "this is why Greco wrestlers take the back so easily."'},
+        {day:'THU', text:'Counter to the body lock — the limp arm, the hip turn, the front headlock counter. Builds body lock offense by understanding the defense.'},
+        {day:'FRI', text:'Stand-up to ground rounds: start standing, use any judo/wrestling, follow through on the ground. Goal: body lock into back take.'}
+      ],
+      drill:'Partner in rear body lock grip (locked). Execute mat return — immediately go to back or turtle attack. No resetting to guard. The ground continuation is mandatory. 10 reps each side, then live.',
+      next:'Week 23: Guard attack systems — butterfly guard and the sweep-to-submission chain.'
+    },
+    { week:23, type:'system', title:'Butterfly Guard: The Sweep-Submission Chain', belt:'Blue–Purple',
+      principle:'Butterfly guard generates sweeps from the lifting force of the hooks. But the highest-level use is creating the sweep threat to open the submission, and the submission threat to open the sweep. Make your opponent solve both.',
+      objective:'Students can execute the butterfly sweep and link it to an arm drag back take when the opponent bases.',
+      days:[
+        {day:'MON', text:'Butterfly guard seat: inside position, hook placement, frame to control distance. Danaher: sit tall, do not lean back.'},
+        {day:'TUE', text:'Basic butterfly sweep — the lean and hook lift. Opponent bases: use the arm drag. Opponent doesn\'t base: take the sweep. Two-option system.'},
+        {day:'WED', text:'Arm drag from butterfly to back take. Gordon Ryan: the arm drag is the transition between all guard systems.'},
+        {day:'THU', text:'Single-leg X (X-guard) entry from butterfly — when the passer steps in too deep. Enter SLX and sweep or enter leg entanglement.'},
+        {day:'FRI', text:'Butterfly guard round: guard player uses butterfly only. Passer stands and tries to pass. Sweep or submit within 5 min.'}
+      ],
+      drill:'Guard starts in butterfly. Passer stands, guard player must sweep or take the back within 3 min. If the sweep fails and the pass succeeds, the guard player works escapes from Q1. Full system connection.',
+      next:'Week 24: Front headlock system — Craig Jones guillotine and darce chain.'
+    },
+    { week:24, type:'system', title:'Front Headlock System: Guillotine & D\'arce', belt:'Blue–Purple',
+      principle:'The front headlock is one of the highest-percentage submission positions in grappling. Craig Jones: once the head is below the shoulder, everything is available — guillotine, darce, anaconda, back take. Control the head, control the match.',
+      objective:'Students can enter the front headlock from the sprawl and finish the high elbow guillotine or transition to the darce.',
+      days:[
+        {day:'MON', text:'Front headlock mechanics: the underhook on the far arm, choking arm position, hip control to prevent the drive-through.'},
+        {day:'TUE', text:'High elbow guillotine — Craig Jones\'s preferred finish. Elbow above the shoulder, palm up, squeeze the elbow to the hip. The key detail others miss.'},
+        {day:'WED', text:'D\'arce choke entry from front headlock — when the opponent defends the guillotine with the arm. How to slide the arm behind the neck.'},
+        {day:'THU', text:'Back take from front headlock — when the opponent rolls through to escape. Follow the roll, take the back. Flores connection: this is the mat return result.'},
+        {day:'FRI', text:'Front headlock positional round: start in front headlock position. Attacker finishes guillotine or darce. Defender escapes or rolls through to guard.'}
+      ],
+      drill:'Attacker starts with front headlock secured (no grip on the neck yet). Must finish guillotine or darce within 2 min. Defender must escape without being choked. 3-min rounds, 4 sets.',
+      next:'Week 25: Arm bar finishing system — Gordon Ryan\'s eight grip configurations.'
+    },
+    { week:25, type:'system', title:'Arm Bar: Finishing System & Grip Configurations', belt:'Blue–Purple',
+      principle:'Most arm bars fail at the finish, not the entry. The elbow must be above the hip, the arm fully extended, and the grip on the wrist — not the forearm. Gordon Ryan catalogued eight grip configurations for finishing. Learn them all.',
+      objective:'Students can finish the arm bar from mount and guard using at least three different grip configurations against a defending opponent.',
+      days:[
+        {day:'MON', text:'Gordon Ryan arm bar finishing mechanics: body position, hip thrust direction, grip hierarchy. The eight grip configurations: palm-to-palm, S-grip, thumb-in, figure-four, etc.'},
+        {day:'TUE', text:'Arm bar from guard — the hip-out entry and the finish. Common failure: not completing the hip-out before swinging the leg.'},
+        {day:'WED', text:'Arm bar from mount — the S-mount entry and the switch to straight arm bar. When the opponent defends by bending the arm.'},
+        {day:'THU', text:'Defending the arm bar and the counter-systems: the stack, the hitchhiker, the roll-through. Understanding the defense builds tighter finishes.'},
+        {day:'FRI', text:'Arm bar finishing round: partner deliberately makes the arm bar difficult (stack, hitchhiker). Attacker must finish using the appropriate grip configuration.'}
+      ],
+      drill:'Attacker has the arm bar locked but NOT finished. Partner actively defends by stacking, hitchhiking, or rolling. Attacker must adjust grip and finish. The hardest arm bar drill in the program.',
+      next:'Week 26: Quarter 2 Review and Integration.'
+    },
+    { week:26, type:'review', title:'Q2 Review & Integration Week', belt:'All Levels',
+      principle:'This week, every system you learned in Q1 and Q2 becomes a single connected game. You are no longer practicing parts — you are practicing jiu-jitsu.',
+      objective:'Students demonstrate system chains across both quarters. The coach identifies and patches individual gaps.',
+      days:[
+        {day:'MON', text:'Guard passing review: trilemma + body lock + inside camp. Identify who is using systems vs who is improvising.'},
+        {day:'TUE', text:'Submission system review: kimura chain, triangle chain, arm bar chain. Positional rounds with submission pressure only.'},
+        {day:'WED', text:'Back control review: back take entries + finish chain. Start standing — must take the back and finish within 10 min.'},
+        {day:'THU', text:'Judo integration review: grip fighting, osoto, seoi, body lock. Full judo rounds with ground continuation.'},
+        {day:'FRI', text:'Full integration rolling: must demonstrate three different systems in one round. Coach watches and grades system usage.'}
+      ],
+      drill:'Full rolling with a twist: each roll has a designated system for one player. They must execute it. The other player plays freely. After 3 min, switch who has the designated system. Named, conscious, executed.',
+      next:'Quarter 3 begins the submission systems phase — the deepest technical work of the year.'
+    }
+  ],
+  // Q3
+  [
+    { week:27, type:'system', title:'Leg Lock Finishing: Inside Heel Hook Mechanics', belt:'Purple',
+      principle:'Craig Jones: most heel hooks fail because people try to finish with rotation before the heel is loaded. The finish is a hip extension with a slight internal rotation — not a spin.',
+      objective:'Students can execute the inside heel hook finish from inside ashi garami with correct mechanics under resistance.',
+      days:[
+        {day:'MON', text:'Inside heel hook anatomy: the outside of the heel on the crook of the elbow, the bicep grip, the crank direction. Slow drill with tap-early culture.'},
+        {day:'TUE', text:'Loading the heel vs the crank — understanding what the joint is doing. Craig Jones: feel the heel sink before you rotate.'},
+        {day:'WED', text:'Common inside heel hook defenses: heel peel, leg rotation, hip escape. How to counter each while maintaining the finish.'},
+        {day:'THU', text:'Inside ashi to inside heel hook to the back when the heel hook is defended. The submission sets up the positional advance.'},
+        {day:'FRI', text:'Leg lock round: start in inside ashi. Finish inside heel hook or advance to back. Partner defends. Tap-early culture enforced.'}
+      ],
+      drill:'Inside ashi starting position. Attacker must demonstrate correct loading before cranking — coach watches. First rep is in slow motion. Then live with resistance. Tap early, restart, repeat.',
+      next:'Week 28: Outside heel hook and the saddle position.'
+    },
+    { week:28, type:'system', title:'Leg Lock II: Outside Heel Hook & Saddle', belt:'Purple',
+      principle:'The outside heel hook rotates the knee in the opposite direction. The saddle (outside ashi) controls this position. Getting the saddle is harder than inside ashi — but the finish is often faster.',
+      objective:'Students can enter the saddle (outside ashi garami) from guard and execute the outside heel hook with correct mechanics.',
+      days:[
+        {day:'MON', text:'Saddle position mechanics: inside leg over the hip, outside leg under the calf, why this controls the outside heel hook direction.'},
+        {day:'TUE', text:'Saddle entry from guard — the knee cut counter entry and the step-over entry. Craig Jones preferred entry: from the failed inside ashi.'},
+        {day:'WED', text:'Outside heel hook finish — the elbow-to-hip crunch direction. Why the outside heel hook loads faster than the inside version.'},
+        {day:'THU', text:'Heel hook defense from outside ashi — the toe roll, the inversion escape, the stacking counter. Know the defenses to tighten the finish.'},
+        {day:'FRI', text:'Leg lock round II: start standing or in guard. Use any entry to inside ashi or saddle. Finish inside or outside heel hook.'}
+      ],
+      drill:'Guard player must enter a leg entanglement (inside ashi or saddle) from the guard play within 3 min. If they achieve it — 2 min to finish. Passer tries to pass and defend. Full sequence.',
+      next:'Week 29: Kimura from the back and the turtle — advanced kimura system.'
+    },
+    { week:29, type:'system', title:'Advanced Kimura: From Back & Turtle', belt:'Purple',
+      principle:'The kimura grip does not stop when you are on the back or in the turtle. It extends throughout the position tree. Wherever you can grip the arm, there is a kimura.',
+      objective:'Students can apply the kimura from back control (as a back attack variation) and from top turtle position.',
+      days:[
+        {day:'MON', text:'Kimura from back control — when the bottom player defends the RNC by posting the arm forward. Kimura as the back attack secondary.'},
+        {day:'TUE', text:'Kimura from turtle top — the gift wrap setup and the kimura roll. Craig Jones: when you can\'t get behind the turtle, you can kimura from the side.'},
+        {day:'WED', text:'The kimura-to-mount transition — using the kimura to force the roll and landing in mount. Submission sets up position.'},
+        {day:'THU', text:'Kimura grip from guard against the turtling opponent. Using the kimura to re-open the turtle and recover position.'},
+        {day:'FRI', text:'Kimura system round: full rolling. If you achieve the kimura grip in any position — you must attempt the finish.'}
+      ],
+      drill:'Rolling round — first player to get three kimura grips (not finishes, grips) wins the round. Forces athletes to think about the kimura as a positional tool, not just a submission.',
+      next:'Week 30: Judo integration IV — arm bar from throwing position and yoko-sankaku-jime.'
+    },
+    { week:30, type:'judo', title:'Judo Integration IV: Arm Bar from Throw & Yoko-Sankaku', belt:'All Levels',
+      principle:'Justin Flores: in judo, the arm bar is often set up by the throw. When uke lands on their back with the arm extended — the arm bar is already half-built. The judo player who knows this takes the submission before the opponent resets.',
+      objective:'Students can execute the standing arm bar (juji gatame from standing) and the yoko-sankaku-jime (side triangle) as direct follow-ups from throwing attempts.',
+      days:[
+        {day:'MON', text:'Arm bar from throwing position — when seoi nage lands uke on their back with the arm trapped. The step-over arm bar from standing.'},
+        {day:'TUE', text:'Yoko-sankaku-jime mechanics: the side triangle choke. Flores\'s preferred application — from the failed throw or the front headlock situation.'},
+        {day:'WED', text:'Transition from harai goshi → side control → yoko-sankaku. The throw, the follow-through, the submission. One sequence.'},
+        {day:'THU', text:'Defending the standing arm bar and yoko-sankaku — rolling away, hip escape, mat work counter. Counter-awareness for competitive rounds.'},
+        {day:'FRI', text:'Judo rounds with submission follow-through emphasis. After every throw — must attempt a submission within 10 seconds or lose the point.'}
+      ],
+      drill:'Live judo with a submission bonus rule: throw scores 1 point, throw + submission attempt scores 3 points, throw + finish scores 5 points. Changes the culture of the round completely.',
+      next:'Week 31: Anaconda and arm triangle — neck attack systems from top position.'
+    },
+    { week:31, type:'system', title:'Anaconda & Arm Triangle: Neck Attacks From Top', belt:'Purple',
+      principle:'The arm triangle and anaconda are functionally the same choke — you are compressing the carotid with the shoulder and the arm. The arm triangle uses your arm. The anaconda uses the forearm through the neck. Learn both, use both.',
+      objective:'Students can finish the arm triangle from mount and transition to the anaconda when rolling to the top becomes necessary.',
+      days:[
+        {day:'MON', text:'Arm triangle (kata gatame) mechanics from mount — closing the head with the shoulder, the walk-around direction, the hip pressure.'},
+        {day:'TUE', text:'Arm triangle when the opponent rolls to avoid — follow the roll to side control, keep the lock, finish on the opposite side.'},
+        {day:'WED', text:'Anaconda choke entry — the arm thread-through from front headlock, the shoulder point, the roll into the finish.'},
+        {day:'THU', text:'Craig Jones anaconda detail: the shoulder must point down at the mat, not at the opponent\'s neck. Common mistake causes loss of the choke.'},
+        {day:'FRI', text:'Neck attack round: top player only uses arm triangle or anaconda. Bottom player defends with framing and rolling. No submissions from bottom today.'}
+      ],
+      drill:'Top player has arm triangle half-locked (arm is trapped, head is NOT yet closed). Must close and finish within 2 min. Bottom player actively defends. Builds finishing under real resistance.',
+      next:'Week 32: Omoplata system — the forgotten attack from guard.'
+    },
+    { week:32, type:'system', title:'Omoplata System: The Forgotten Guard Weapon', belt:'Purple',
+      principle:'The omoplata is simultaneously a sweep, a submission, and a back take. Most players treat it as an afterthought. Build it as a system and it becomes one of the most versatile weapons in the guard.',
+      objective:'Students can enter the omoplata from guard, finish it as a submission, and convert to the back take when the opponent rolls.',
+      days:[
+        {day:'MON', text:'Omoplata mechanics: the shoulder lock direction, why you must be perpendicular to the opponent, the hip-sit to finish.'},
+        {day:'TUE', text:'Omoplata entry from closed guard — arm drag to omoplata vs spider guard to omoplata. Two entries, one system.'},
+        {day:'WED', text:'When the opponent rolls through the omoplata — do not release. Follow to the back take. The roll-through is not a defense, it is a back take invitation.'},
+        {day:'THU', text:'Omoplata as a sweep entry — when the finish is not available, push the arm forward and sweep to top position.'},
+        {day:'FRI', text:'Guard round: omoplata must be attempted at least twice per 5-min round. Forces active use of the position.'}
+      ],
+      drill:'Guard player closed. If they achieve omoplata position — 90 seconds to finish, back take, or sweep. Passer must actively defend by rolling or stacking. Full three-option system tested under pressure.',
+      next:'Week 33: De La Riva guard as a leg lock and back take entry system.'
+    },
+    { week:33, type:'system', title:'De La Riva Guard: Leg Lock & Back Take Entries', belt:'Purple',
+      principle:'De La Riva is not just a flexible guard — it is a leg entanglement entry system. Every DLR position connects to either a back take or a leg lock. If it connects to neither, you are not using DLR correctly.',
+      objective:'Students can maintain DLR guard and enter the single-leg X or back take within three offensive attempts.',
+      days:[
+        {day:'MON', text:'DLR mechanics: hook behind the calf, outside grip on sleeve/wrist, inside grip on ankle. Why the outside grip controls the passer.'},
+        {day:'TUE', text:'Berimbolo entry from DLR — the inversion, the back-facing position, the back take. Gordon Ryan detail: the berimbolo must be fast or the opponent adjusts.'},
+        {day:'WED', text:'Single-leg X entry from DLR when the passer steps in. SLX sweep vs SLX leg entanglement. Which to use based on the passer\'s posture.'},
+        {day:'THU', text:'Reverse DLR (RDLR) and the back take from RDLR. The inside heel hook entry from RDLR when the passer\'s leg is in position.'},
+        {day:'FRI', text:'DLR system round: guard player uses DLR only. Must enter either SLX or back take or leg entanglement. Cannot stay static in DLR.'}
+      ],
+      drill:'Guard player starts in DLR, passer standing with correct posture. Guard player must achieve: back take, SLX sweep, or leg lock entry within 3 min. Passer defends with posture and pressure. DLR must be the tool.',
+      next:'Week 34: Judo integration V — kouchi gari, uchi mata, and the combination system.'
+    },
+    { week:34, type:'judo', title:'Judo Integration V: Combination Throwing System', belt:'All Levels',
+      principle:'Justin Flores: elite judo players do not throw with single techniques — they throw with combinations. Set up osoto with kouchi. Set up uchi mata with kouchi. The first technique is bait. The second is the catch.',
+      objective:'Students can execute a two-throw combination sequence (kouchi → osoto and kouchi → uchi mata) using the reaction from the first to trigger the second.',
+      days:[
+        {day:'MON', text:'Kouchi gari as a combination starter — it forces a weight shift backward. Everything that follows uses that backward weight shift.'},
+        {day:'TUE', text:'Kouchi gari → osoto gari combination. Kouchi forces the step back. Osoto catches the stepping leg. Flores: this is the combination that wins at every level.'},
+        {day:'WED', text:'Kouchi gari → uchi mata combination. Kouchi lifts the near leg. Uchi mata hooks the far inner thigh. Entry drills for both.'},
+        {day:'THU', text:'Reading the reaction: if they step back and base — osoto. If they step forward to counter the kouchi — uchi mata from the forward momentum.'},
+        {day:'FRI', text:'Live judo rounds: combination-only rule. Cannot throw with a single technique without first attempting the setup. Forces combination thinking.'}
+      ],
+      drill:'Two-throw combination only. Attempt kouchi first every time. If they react backward — osoto. If they react forward — uchi mata. 3-min rounds x 4. Coach calls out which reaction they are seeing.',
+      next:'Week 35: Wrist lock system — the hidden submission from everywhere.'
+    },
+    { week:35, type:'system', title:'Wrist Lock System: The Hidden Submission', belt:'Purple–Brown',
+      principle:'The wrist lock is legal in nearly every format and set up by almost every grip the opponent makes. Most opponents do not know to defend it. Build a simple wrist lock system and it will catch black belts.',
+      objective:'Students can identify three wrist lock entries from common positions (guard, mount, standing) and finish the submission.',
+      days:[
+        {day:'MON', text:'Wrist lock mechanics: which direction the wrist bends and why. The two main wrist lock directions — the fold and the twist.'},
+        {day:'TUE', text:'Wrist lock from closed guard — when the opponent\'s hand is on your hip to posture. The fold wrist lock from this position.'},
+        {day:'WED', text:'Wrist lock from mount — when the opponent frames with the hand flat on your chest. The easiest wrist lock in jiu-jitsu.'},
+        {day:'THU', text:'Wrist lock from standing — from the grip fighting position. The Flores connection: judo grip → wrist lock when the grip is wrong.'},
+        {day:'FRI', text:'Full rolling with wrist lock bonus: any wrist lock finish counts double. Suddenly everyone is looking for wrist locks.'}
+      ],
+      drill:'Slow rolling (50% speed) with the goal of identifying wrist lock opportunities. Do not finish hard — just identify and show the partner the entry. Then full speed. Awareness before execution.',
+      next:'Week 36: Guard passing defense — advanced retention under submission pressure.'
+    },
+    { week:36, type:'system', title:'Guard Retention: Advanced Under Submission Pressure', belt:'Purple–Brown',
+      principle:'At the advanced level, the passer does not just try to pass — they try to choke you while passing. Your guard retention must survive the threat of the pass AND the submission simultaneously.',
+      objective:'Students can retain guard against a passer who is simultaneously threatening the guillotine and the darce choke.',
+      days:[
+        {day:'MON', text:'Review of Q1 retention fundamentals. What has deteriorated? What is stronger? Coach assessment before advancing.'},
+        {day:'TUE', text:'Advanced retention: the shoulder roll from failed leg drag. When the passer completes the drag — roll the shoulder, recover to butterfly.'},
+        {day:'WED', text:'Inversion as a retention tool — from the smash pass, invert to recover SLX or DLR. Flexibility versus structure debate.'},
+        {day:'THU', text:'Protecting the neck while retaining guard: two-on-one grip priority, chin position when framing, how to frame without exposing the neck.'},
+        {day:'FRI', text:'Advanced retention round: passer uses body lock or inside camp AND is allowed to grab the neck during the pass. Full advanced pressure.'}
+      ],
+      drill:'Passer uses any pass AND can attempt any neck submission during the pass. Guard player must retain. 5-min rounds x 3. No tap from position — only from actual submission. Tests true retention under real threat.',
+      next:'Week 37: Pressure passing — the smash pass and the Wilson compression system.'
+    },
+    { week:37, type:'system', title:'Pressure Passing: Smash Pass & Compression', belt:'Purple–Brown',
+      principle:'Pressure passing is the art of removing all space. When you eliminate the guard player\'s frames with your weight, their submissions cannot be applied. Your body weight is your best weapon.',
+      objective:'Students can complete the smash pass against an active open guard and transition to side control with connection maintained.',
+      days:[
+        {day:'MON', text:'Smash pass mechanics: stack the legs, crossface the near shoulder, drag the legs to the mat. The weight must be on the opponent, not the mat.'},
+        {day:'TUE', text:'Leg drag pass — the side-step to leg drag to knee slice. Gordon Ryan uses this as the primary when the guard player frames well.'},
+        {day:'WED', text:'Connection maintenance during the pass — the moment most passers lose is the transition from pass to side control. Stay heavy throughout.'},
+        {day:'THU', text:'Passing against DLR and RDLR specifically — posture, sleeve grip removal, step-around or backstep based on hook position.'},
+        {day:'FRI', text:'Full passing round: passer uses smash or leg drag exclusively. Guard player uses any guard from Q1–Q3. Full system opposition.'}
+      ],
+      drill:'Guard player starts flat on their back (legs in the air). Passer must smash or leg drag through within 3 min. Cannot stand up to torreando. Forces engagement with the pressure passing system.',
+      next:'Week 38: Rear naked choke — advanced finish system and the neck crank distinction.'
+    },
+    { week:38, type:'system', title:'RNC Advanced Finish System', belt:'Purple–Brown',
+      principle:'The rear naked choke is the highest-percentage submission in all of grappling. Yet most practitioners finish it sloppily. Danaher: the angle of the forearm across the throat determines whether this is a blood choke or a neck crank. Learn the difference.',
+      objective:'Students can finish the RNC with blade-of-forearm precision against a defending opponent who has two-on-one grip defense.',
+      days:[
+        {day:'MON', text:'RNC anatomy: blade of the forearm across the carotid triangle, palm-to-bicep vs palm-to-palm, the second arm position (forearm to crown vs behind the neck).'},
+        {day:'TUE', text:'Defeating the two-on-one RNC defense — the wrist peel, the switch to the mata leão, the arm bar from back control as an alternative.'},
+        {day:'WED', text:'The body triangle to RNC finish chain — why the body triangle frees up finishing pressure and forces the opponent to deal with two locks.'},
+        {day:'THU', text:'The arm bar from back control as a secondary finish when the RNC is defended. Danaher: the back is a submission position — RNC is not the only finish.'},
+        {day:'FRI', text:'Back control finishing round: start on back. Only RNC or back-control arm bar allowed. Must finish within 5 min. Bottom defends both.'}
+      ],
+      drill:'Bottom player has two-on-one grip defense active (both hands on the choking arm). Top must defeat this grip and finish the RNC. No resetting the grip battle. This is the hardest finish scenario.',
+      next:'Week 39: Quarter 3 Review and Full Submission Systems Integration.'
+    },
+    { week:39, type:'review', title:'Q3 Review & Submission Systems Integration', belt:'All Levels',
+      principle:'By now you have systems for every major submission. This week you prove you can use them — not in isolation, but connected to positions, reactions, and chains.',
+      objective:'Students demonstrate three complete submission chains (entry → control → finish → follow-up) in live rolling.',
+      days:[
+        {day:'MON', text:'Leg lock system review: ashi garami → inside heel hook → back take when defended. Full sequence, slow then live.'},
+        {day:'TUE', text:'Kimura system review: from everywhere — guard, side control, top half, back. Kimura grip is the anchor; position is the variable.'},
+        {day:'WED', text:'Neck attack review: guillotine, darce, anaconda, arm triangle, RNC. Which position connects to which neck attack? Map it.'},
+        {day:'THU', text:'Judo integration review: all five judo weeks connected — throw → follow-through → submission. Demonstrate the full chain.'},
+        {day:'FRI', text:'Integration rolling: must finish with a submission. No points for position today. Submissions only. Coach counts finishes per hour of training.'}
+      ],
+      drill:'Full rolling. First person to land three submissions in one training session wins a drilling session with the head coach. Competitive but technique-first. Creates urgency without injury.',
+      next:'Quarter 4: System integration, open guard, and competition preparation. No new techniques — only connections.'
+    }
+  ],
+  // Q4
+  [
+    { week:40, type:'system', title:'System Connection: Building Your Complete Game', belt:'All Levels',
+      principle:'Gordon Ryan: "I don\'t train techniques. I train systems within systems. Every roll has a designated system — I execute it, I find what breaks it, I patch the gap." This is Quarter 4.',
+      objective:'Each student maps their own "game tree" — the positions they own and the connections between them.',
+      days:[
+        {day:'MON', text:'Game tree workshop: each student draws their positional game on paper. What is their primary guard? Primary pass? Primary submission? What connects to what?'},
+        {day:'TUE', text:'Identifying gaps in the game tree. Where does the game break down? The coach reviews each tree and assigns a gap-patch assignment for the quarter.'},
+        {day:'WED', text:'Specific training introduction (Gordon Ryan method): one system per roll, executed with intent. The partner knows what system you are running.'},
+        {day:'THU', text:'Drilling the game tree connections: guard entry → guard attack → follow-up when defended. Chain drilling with a partner who resists at 70%.'},
+        {day:'FRI', text:'First specific training round: each student runs their game tree for 5 min. Partner plays freely. Student must execute — not react.'}
+      ],
+      drill:'Specific training: you designate your game tree before the roll. Run it. After the roll, write: which nodes worked, which broke. The journal IS the drill.',
+      next:'Week 41: Open guard expansion — DLR, butterfly, and SLX as a unified entry system.'
+    },
+    { week:41, type:'system', title:'Open Guard Unification: DLR + Butterfly + SLX', belt:'Blue–Purple',
+      principle:'De La Riva, butterfly, and single-leg X are not separate guards — they are one connected guard system. The passer\'s posture and step determines which guard is active. You flow between them based on what the passer gives.',
+      objective:'Students can transition between DLR, butterfly, and SLX based on the passer\'s position and attack from each transition.',
+      days:[
+        {day:'MON', text:'Guard flow drill: DLR → butterfly → SLX based on passer movement. Passer changes stance, guard player follows. No attacks yet — only position flow.'},
+        {day:'TUE', text:'When to stay in DLR vs transition to butterfly: passer steps inside = butterfly. Passer stays back = DLR. Passer steps deep = SLX.'},
+        {day:'WED', text:'Attack from each position: DLR → berimbolo/back take. Butterfly → sweep/arm drag. SLX → leg entanglement/sweep. Connect the attack to the guard.'},
+        {day:'THU', text:'The unified guard system under pressure. Passer uses trilemma passing from Q2. Guard player uses unified open guard. Full system vs system.'},
+        {day:'FRI', text:'Open guard system round: no closed guard allowed. Must use DLR, butterfly, or SLX and attack from each position.'}
+      ],
+      drill:'Guard player must demonstrate all three guards in a single 5-min round AND attack from each. If they stay in one guard for more than 2 min without attacking — coach calls out the stall.',
+      next:'Week 42: Judo integration VI — whizzer system and advanced combination entries.'
+    },
+    { week:42, type:'judo', title:'Judo Integration VI: Whizzer / Overhook System', belt:'All Levels',
+      principle:'Justin Flores: most grapplers treat the whizzer as a bailout. We treat it as a launch pad. Harai goshi, fireman\'s carry, ko-uchi-gari, and the cartwheel back take all become available from a correctly-applied whizzer.',
+      objective:'Students can use the whizzer offensively to enter at least two throws and one back take.',
+      days:[
+        {day:'MON', text:'Whizzer mechanics: over-hook position, elbow pinch, hip control. Why the whizzer fails when the elbow is out.'},
+        {day:'TUE', text:'Harai goshi from whizzer — using the overhook to pull uke forward while sweeping with the hip. Flores: this is how you get big people.'},
+        {day:'WED', text:'Fireman\'s carry from whizzer — the duck-under and squat. Olympic-level entry from a position most people use only to defend.'},
+        {day:'THU', text:'Cartwheel back take from whizzer — when the opponent drives forward into the whizzer, cartwheel to the back. Advanced but high percentage.'},
+        {day:'FRI', text:'Judo round: whizzer-only entry system. Must attempt at least two whizzer entries per minute. Forces offensive use of the position.'}
+      ],
+      drill:'One player uses whizzer exclusively. Other player attacks with any grip. Whizzer player must convert to offense. 3-min rounds. Forces aggressive, offensive whizzer usage.',
+      next:'Week 43: Competition game plan — building the A-game and the B-game.'
+    },
+    { week:43, type:'system', title:'Competition Game Planning: A-Game & B-Game', belt:'All Levels',
+      principle:'An athlete without a game plan is reacting. An athlete with a game plan is executing. Build an A-game (your primary system chain) and a B-game (what you do when A breaks). This week you build both.',
+      objective:'Each student has a written A-game and B-game that they can execute in a 10-minute match.',
+      days:[
+        {day:'MON', text:'A-game construction: from the feet, to the ground, to the submission. Map the three-phase sequence. Write it down.'},
+        {day:'TUE', text:'B-game construction: when A breaks, what is the pivot? Must connect back to the A-game within 3 positions.'},
+        {day:'WED', text:'Rehearsal of the A-game against a willing partner (70% resistance). Execute the chain, identify the break point.'},
+        {day:'THU', text:'Rehearsal against a resistant partner (90% resistance). A-game under real pressure. Where does it break now?'},
+        {day:'FRI', text:'Competition simulation: 10-min match, submission only, full resistance. Execute A-game or B-game only.'}
+      ],
+      drill:'Competition sim: 10-min match. Students must stay on their A-game for the first 5 min. May switch to B-game only if A is shut down. Cannot improvise without exhausting both game plans first.',
+      next:'Week 44: Advanced back attack — the truck and crab ride systems from Craig Jones.'
+    },
+    { week:44, type:'system', title:'Advanced Back Control: Crab Ride & Truck', belt:'Purple–Brown',
+      principle:'Craig Jones: the crab ride gives you control of the opponent\'s hips that is deeper than any traditional BJJ pin. From here you have more submission options and more control than from the standard back. Learn what the wrestlers know.',
+      objective:'Students can enter the crab ride from a passing attempt and use it to take the back or enter leg entanglements.',
+      days:[
+        {day:'MON', text:'Crab ride mechanics — the inside leg, the outside leg hook, the wrist ride. Craig Jones: think of this as a wrestling leg ride adapted for BJJ.'},
+        {day:'TUE', text:'Crab ride to back take — the hip rotation and seatbelt insertion from crab ride. The smoothest back take in grappling when done correctly.'},
+        {day:'WED', text:'Truck position from crab ride — the shoulder crunch and the back crank variations. Danaher\'s truck system (legal compression version).'},
+        {day:'THU', text:'Crab ride to leg entanglement — the heel hook entry directly from crab ride. Craig Jones connection between wrestling control and leg locks.'},
+        {day:'FRI', text:'Crab ride positional round: top starts in crab ride. Must enter back or leg lock within 3 min. Bottom escapes or counters.'}
+      ],
+      drill:'Top starts in crab ride (secured). 3 min to advance to back take, submission, or leg entanglement. Bottom defends with hip escape and roll-through. Forces the crab ride to be a transition position, not a destination.',
+      next:'Week 45: Takedown integration — connecting stand-up directly to ground systems.'
+    },
+    { week:45, type:'system', title:'Takedown Integration: Stand-Up Into Ground Systems', belt:'All Levels',
+      principle:'Danaher: the problem with how takedowns are taught is that they are treated as an isolated skill. They must be integrated directly into the ground system that follows. The takedown is the entry. The ground system is the point.',
+      objective:'Students execute three different takedowns and demonstrate an immediate ground system entry after each — no reset.',
+      days:[
+        {day:'MON', text:'Single leg takedown → direct into the back take from standing. Flores and Danaher connection: when the single leg gets behind — it\'s already a back take.'},
+        {day:'TUE', text:'Double leg takedown → into guard passing position. How to land in the body lock pass position from a completed double leg.'},
+        {day:'WED', text:'Osoto gari → side control attack system. When uke lands from osoto — the arm is already in kimura position. Take it immediately.'},
+        {day:'THU', text:'Guard pull (as a technique, not a retreat) → into guard attack. How to pull guard strategically to set up an immediate attack.'},
+        {day:'FRI', text:'Full stand-up to submission rounds. Start standing. Takedown, then immediate ground system. No time between the takedown and the ground work.'}
+      ],
+      drill:'Full round starting standing. After every takedown or throw — you have 10 seconds to establish the ground system of your choice. If you reset and stand — coach restarts both players standing again. Forces integration.',
+      next:'Week 46: Judo integration VII — the complete stand-up to submission chain, advanced.'
+    },
+    { week:46, type:'judo', title:'Judo Integration VII: Full Stand-Up to Submission Chain', belt:'All Levels',
+      principle:'This is the week every system connects. Flores: "From the feet, to the mat, to the submission. One sequence. No separation between standing, takedown, and ground." This is what elite judokas practice at the Olympic level.',
+      objective:'Students demonstrate a complete three-phase chain: grip fight → throw → ground submission as one unbroken sequence.',
+      days:[
+        {day:'MON', text:'Review of all judo weeks: osoto, kouchi, seoi, harai, body lock, whizzer system, yoko-sankaku, arm bar from throw. Which is YOUR throw?'},
+        {day:'TUE', text:'Identifying your primary throw and the two most likely ground entries from that throw based on how uke lands.'},
+        {day:'WED', text:'Chain drilling: grip fight (2 min) → throw attempt → ground work continuation (3 min). Continuous. One sequence per round.'},
+        {day:'THU', text:'The combination throw drill: kouchi → your primary throw → ground follow-through. Full combination to submission.'},
+        {day:'FRI', text:'Complete judo-to-submission rounds. No standing-only rounds. Every exchange must include at least one throw attempt and one ground attack.'}
+      ],
+      drill:'All judo rounds are submission-mandatory: a throw that does not lead to a submission attempt within 10 seconds scores zero. A throw + submission attempt scores full. Changes the entire culture of the training room.',
+      next:'Week 47: Gap patching — individual weakness identification and targeted drilling.'
+    },
+    { week:47, type:'review', title:'Gap Patching: Individual Weakness Assessment', belt:'All Levels',
+      principle:'Gordon Ryan: "I spend more time on my weaknesses than my strengths because my weaknesses are the ceiling." This week the coach assesses every student\'s game and assigns targeted gap-patching drilling.',
+      objective:'Each student identifies their top two positional gaps and drills targeted fixes for both.',
+      days:[
+        {day:'MON', text:'Coach assessment rolling: head coach watches every student for 5 min. Notes are taken. Top two gaps identified per student.'},
+        {day:'TUE', text:'Gap drill session 1: students drill their identified weakness position for the full class. No other training today.'},
+        {day:'WED', text:'Gap drill session 2: positional sparring in the gap position. Resistance-based drilling of the weakness.'},
+        {day:'THU', text:'Re-assessment: has the gap been patched or just hidden? Honest evaluation from the coach.'},
+        {day:'FRI', text:'Integration rolling after gap patch: does the patched position now connect to the rest of the game, or is it still isolated?'}
+      ],
+      drill:'Each student is assigned a gap position. All 5-min positional rounds this week START in the gap position. No starting from a comfortable position. Force the weakness into the foreground.',
+      next:'Week 48: Competition simulation — full match format preparation.'
+    },
+    { week:48, type:'system', title:'Competition Simulation I: Full Match Format', belt:'All Levels',
+      principle:'Training without competition simulation is practice without rehearsal. The match format changes everything — the clock, the stakes, the fatigue. This week you prepare for that specific environment.',
+      objective:'Students can execute their game plan under match conditions for a full 10-minute round.',
+      days:[
+        {day:'MON', text:'Match pace vs training pace discussion. How the adrenaline changes timing, grip strength, and decision-making. Breathing protocols.'},
+        {day:'TUE', text:'Simulation round 1 (8 min, point scoring). Execute game plan. Coach scores and reviews.'},
+        {day:'WED', text:'Review of simulation round 1: what broke, when, and why. Adjust game plan.'},
+        {day:'THU', text:'Simulation round 2 (10 min, submission only). The longer format changes the game. How to pace.'},
+        {day:'FRI', text:'Simulation round 3 (10 min, full pressure): full game plan, full resistance, video review after.'}
+      ],
+      drill:'Full competition simulation rounds with written self-evaluation after each round: phase 1 (stand-up), phase 2 (top/bottom), phase 3 (submissions). Grade each phase 1–10. Identify the weakest phase.',
+      next:'Week 49: Advanced leg lock defense — Craig Jones\'s counter-system.'
+    },
+    { week:49, type:'system', title:'Advanced Leg Lock Defense: Get Off My Legs', belt:'Purple–Brown',
+      principle:'Craig Jones: obey the rules of leg lock defense and you will be safe. Break them and you will be injured. The rules are: do not spin into the heel hook, do not straighten the leg in inside ashi, and always exit toward the knee first.',
+      objective:'Students can demonstrate safe and effective leg lock defense for inside heel hook, outside heel hook, and the straight ankle lock.',
+      days:[
+        {day:'MON', text:'Craig Jones\'s leg lock defense principles overview. The three rules. Understand why each rule exists mechanically.'},
+        {day:'TUE', text:'Inside heel hook defense: the heel peel sequence, the inversion escape, the step-over to guard recovery. Which to use and when.'},
+        {day:'WED', text:'Outside heel hook (saddle) defense: the toe rotation counter, the back-step escape, the forward roll escape. Most dangerous to escape — go slow.'},
+        {day:'THU', text:'Straight ankle lock defense: the knee-over-the-hip rule, the toehold counter when they switch grips, the guard recovery sequence.'},
+        {day:'FRI', text:'Leg lock defense round: attacker uses any leg lock from any entry. Defender uses defense system. Both tap early and reset. Safety culture enforced.'}
+      ],
+      drill:'Leg lock gauntlet: 4 partners in a row, each uses a different leg lock entry. Defender uses defense system for each. 90 seconds per partner, then move. Full gauntlet = 6 min. Builds defense across all leg lock types.',
+      next:'Week 50: Open guard attacks — final integration of DLR and SLX into the complete game.'
+    },
+    { week:50, type:'system', title:'Open Guard Mastery: Final Integration', belt:'All Levels',
+      principle:'By Week 50, the open guard should not feel like a separate skill — it should feel like the beginning of your submission system. Every guard position is an entry point. Use it as one.',
+      objective:'Students demonstrate five clean attacks from open guard (one from each major guard position) in a single training session.',
+      days:[
+        {day:'MON', text:'Review all open guard positions from Q1–Q4: closed, half, butterfly, DLR, RDLR, SLX, Z-guard. Which is YOUR guard? Why?'},
+        {day:'TUE', text:'Linking the guard to the submission system: which guard leads to which submission family? Map it explicitly.'},
+        {day:'WED', text:'Transitional guard work: passer uses pressure. Guard player flows between guard types based on what the passer gives. No stalling.'},
+        {day:'THU', text:'Guard attack gauntlet: 5 rounds, each starting in a different guard. Must attack within 90 seconds. Rotate guards each round.'},
+        {day:'FRI', text:'Final open guard round: guard player must achieve a different attack from a different guard position per 3-min round. Five rounds.'}
+      ],
+      drill:'Guard attack gauntlet: closed → half → butterfly → DLR → SLX. One round from each. Must attack from each position. No repeating the same guard. Five guards, five attacks, one session.',
+      next:'Week 51: Competition simulation II — the final dress rehearsal.'
+    },
+    { week:51, type:'system', title:'Competition Simulation II: Final Dress Rehearsal', belt:'All Levels',
+      principle:'This is the last rehearsal. Every system from 50 weeks of training is available to you. The question is: can you access it under pressure? This week answers that question.',
+      objective:'Students compete in a full internal tournament with their complete game plan fully executed.',
+      days:[
+        {day:'MON', text:'Pre-tournament review: game plan finalization. A-game, B-game, submission priorities. Write it on paper and bring it.'},
+        {day:'TUE', text:'Internal tournament round robin — 10-min submission-only matches. Coach observes and takes notes on every match.'},
+        {day:'WED', text:'Tournament review session: coach gives individual feedback on every match. Not technique correction — game plan execution review.'},
+        {day:'THU', text:'Weakness-specific drilling based on Wednesday\'s feedback. Last targeted patch before the final week.'},
+        {day:'FRI', text:'Light technical rolling — no hard rounds. Keep the body healthy. Review game plan. Rest.'}
+      ],
+      drill:'Internal tournament bracket. All students compete against each other. Submission only, 10 min. Coach tracks submissions, near-misses, and system execution. Results posted publicly — creates culture of accountability.',
+      next:'Week 52: Year-end review, Q&A, and curriculum celebration.'
+    },
+    { week:52, type:'review', title:'Year-End Integration & Curriculum Celebration', belt:'All Levels',
+      principle:'52 weeks. One system at a time. You are not the same grappler who walked in during Week 1. The measure of this curriculum is not how many techniques you learned — it is whether you have a game you can execute under pressure.',
+      objective:'Students reflect on their complete game, identify the two systems that transformed their game most, and set goals for the next year.',
+      days:[
+        {day:'MON', text:'Full game tree re-draw: where are you in Week 52 vs the Week 1 map? What grew? What is still missing?'},
+        {day:'TUE', text:'Open Q&A session with head coach: no drills, only questions. What concepts are still unclear? What needs more time?'},
+        {day:'WED', text:'Celebration rolling: students choose their favorite system week technique and drill it as a class. Community of practice moment.'},
+        {day:'THU', text:'Video review of early-week rolling vs current rolling. Visual evidence of growth. Coach presents the narrative of each student\'s development.'},
+        {day:'FRI', text:'Final rolls: go hard, go long, use everything. Then sign your name on the wall. You have completed the system.'}
+      ],
+      drill:'Final roll: 15-minute match against anyone in the gym. No designated system. Just jiu-jitsu. Everything from 52 weeks available. This is the proof of the year\'s work.',
+      next:'Year 2 begins with a deeper dive into the systems that generated the most growth — and introduces the advanced Danaher material for higher belt development.'
+    }
+  ]
+];
+
+function renderWeeks() {
+  quarters.forEach((q, qi) => {
+    const container = document.getElementById(`weeks-q${qi+1}`);
+    q.forEach(week => {
+      const card = document.createElement('div');
+      card.className = 'week-card';
+      const badgeClass = week.type === 'system' ? 'badge-system' : week.type === 'judo' ? 'badge-judo' : 'badge-review';
+      const badgeText = week.type === 'system' ? 'System Week' : week.type === 'judo' ? 'Judo Week' : 'Review Week';
+      const daysHtml = week.days.map(d => `<li><span class="day-label">${d.day}</span><span>${d.text}</span></li>`).join('');
+      card.innerHTML = `
+        <div class="week-header" onclick="toggleWeek(this.parentElement)">
+          <div class="week-num">${String(week.week).padStart(2,'0')}</div>
+          <div class="week-header-content">
+            <span class="week-type-badge ${badgeClass}">${badgeText}</span>
+            <div class="week-title">${week.title}</div>
+          </div>
+        </div>
+        <div class="week-body">
+          <div class="week-principle">"${week.principle}"</div>
+          <div class="week-objective">📍 ${week.objective}</div>
+          <ul class="days-list">${daysHtml}</ul>
+          <div class="drill-box">
+            <div class="drill-label">Weekly Drilling Directive</div>
+            <div class="drill-text">${week.drill}</div>
+          </div>
+          <div class="week-connection">${week.next}</div>
+        </div>
+      `;
+      container.appendChild(card);
+    });
+  });
+}
+
+function toggleWeek(card) {
+  card.classList.toggle('open');
+}
+
+function showQuarter(index) {
+  document.querySelectorAll('.quarter-panel').forEach((p, i) => {
+    p.classList.toggle('active', i === index);
+  });
+  document.querySelectorAll('.q-tab').forEach((t, i) => {
+    t.classList.toggle('active', i === index);
+  });
+}
+
+renderWeeks();
+</script>
+</body>
+</html>
